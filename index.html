@@ -11,7 +11,7 @@
   header { background: #1e40af; color: #fff; padding: 14px; text-align: center; font-size: 1.15rem; font-weight: bold; }
   
   .tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: #1e3a8a; }
-  .tab { padding: 10px 4px; text-align: center; color: #cbd5e1; font-weight: bold; cursor: pointer; border-bottom: 3px solid transparent; font-size: 0.78rem; line-height: 1.3; }
+  .tab { padding: 10px 4px; text-align: center; color: #cbd5e1; font-weight: bold; cursor: pointer; border-bottom: 3px solid transparent; font-size: 0.78rem; line-height: 1.3; user-select: none; }
   .tab.active { color: #fff; border-bottom: 3px solid #facc15; background: #1d4ed8; }
 
   .bar { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #e2e8f0; font-weight: bold; }
@@ -19,8 +19,8 @@
   .swap { background: #fff; border: 1px solid #cbd5e1; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 1.15rem; }
   .box { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
   .card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; background: #f8fafc; }
-  textarea { width: 100%; height: 100px; border: none; background: transparent; resize: none; font-size: 1.05rem; line-height: 1.5; outline: none; }
-  .out { min-height: 100px; font-size: 1.05rem; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+  textarea { width: 100%; height: 95px; border: none; background: transparent; resize: none; font-size: 1.05rem; line-height: 1.5; outline: none; }
+  .out { min-height: 95px; font-size: 1.05rem; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
   .act { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; border-top: 1px solid #e2e8f0; padding-top: 8px; gap: 6px; flex-wrap: wrap; }
   .btn-s { background: #e2e8f0; border: none; padding: 7px 10px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.8rem; }
   .mic { background: #dbeafe; color: #1e40af; }
@@ -30,9 +30,8 @@
   .st { text-align: center; font-size: 0.85rem; color: #475569; min-height: 20px; font-weight: 500; }
 
   .section-box { padding: 14px; display: none; flex-direction: column; gap: 12px; }
-  .display-card { background: #fefce8; border: 2px solid #facc15; border-radius: 14px; padding: 14px; text-align: center; min-height: 130px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .display-card { background: #fefce8; border: 2px solid #facc15; border-radius: 14px; padding: 14px; text-align: center; min-height: 125px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
   
-  /* Space Theme */
   .space-theme { background: #0f172a; border-color: #38bdf8; color: #f8fafc; text-align: left; align-items: stretch; }
   .space-theme .big-ti { color: #38bdf8; text-align: center; }
   .space-theme .sub-de { color: #94a3b8; text-align: center; }
@@ -40,22 +39,21 @@
   .sp-btn { padding: 5px 12px; border-radius: 20px; border: 1px solid #38bdf8; background: #0f172a; color: #38bdf8; font-weight: bold; font-size: 0.8rem; cursor: pointer; }
   .sp-btn.active { background: #38bdf8; color: #0f172a; }
 
-  /* Cake Theme */
   .cake-theme { background: #fdf2f8; border-color: #f472b6; text-align: left; align-items: stretch; }
   .cake-theme .big-ti { color: #be185d; text-align: center; }
   .cake-theme .sub-de { text-align: center; }
   
-  .big-ti { font-size: 1.5rem; font-weight: bold; color: #1e3a8a; margin: 4px 0 2px; }
-  .sub-de { font-size: 1rem; color: #475569; font-weight: 600; margin-bottom: 6px; }
+  .big-ti { font-size: 1.45rem; font-weight: bold; color: #1e3a8a; margin: 4px 0 2px; }
+  .sub-de { font-size: 0.98rem; color: #475569; font-weight: 600; margin-bottom: 6px; }
   .recipe-box { background: #fff; border: 1px solid #fbcfe8; border-radius: 10px; padding: 10px; font-size: 0.88rem; line-height: 1.55; color: #1e293b; margin-top: 6px; white-space: pre-line; }
   .lang-toggle { display: flex; justify-content: center; gap: 8px; margin-bottom: 6px; }
   .lt-btn { padding: 5px 12px; border-radius: 20px; border: 1px solid #f472b6; background: #fff; color: #be185d; font-weight: bold; font-size: 0.8rem; cursor: pointer; }
   .lt-btn.active { background: #be185d; color: #fff; }
   
   .item-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-  .item-btn { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px 4px; text-align: center; cursor: pointer; transition: transform 0.1s; }
-  .item-btn:active { transform: scale(0.95); border-color: #2563eb; background: #eff6ff; }
-  .emoji { font-size: 2.3rem; display: block; margin-bottom: 4px; }
+  .item-btn { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px 4px; text-align: center; cursor: pointer; }
+  .item-btn:active { border-color: #2563eb; background: #eff6ff; }
+  .emoji { font-size: 2.2rem; display: block; margin-bottom: 4px; }
   .i-name { font-size: 0.82rem; font-weight: bold; color: #1e293b; }
   .i-sub { font-size: 0.7rem; color: #64748b; }
 </style>
@@ -65,17 +63,17 @@
   <header>ትግርኛ ⇄ ጀርመን (Deutsch)</header>
   
   <div class="tabs">
-    <div class="tab active" id="tabTrans" onclick="switchTab('trans')">🔄<br>ተርጓሚ</div>
-    <div class="tab" id="tabKids" onclick="switchTab('kids')">🦁<br>እንስሳታት</div>
-    <div class="tab" id="tabSpace" onclick="switchTab('space')">🪐<br>ጠፈር/ጋላክሲ</div>
-    <div class="tab" id="tabCakes" onclick="switchTab('cakes')">🎂<br>ኬካት</div>
+    <div class="tab active" id="tab-trans" onclick="openTab('trans')">🔄<br>ተርጓሚ</div>
+    <div class="tab" id="tab-kids" onclick="openTab('kids')">🦁<br>እንስሳታት</div>
+    <div class="tab" id="tab-space" onclick="openTab('space')">🪐<br>ጠፈር/ጋላክሲ</div>
+    <div class="tab" id="tab-cakes" onclick="openTab('cakes')">🎂<br>ኬካት</div>
   </div>
 
-  <!-- 1. Translator View -->
-  <div id="transView">
+  <!-- 1. Translator -->
+  <div id="view-trans">
     <div class="bar">
       <div class="lbl" id="sLbl">ትግርኛ (Tigrinya)</div>
-      <button class="swap" onclick="swapLang()" title="ቋንቋ ቀይር">⇄</button>
+      <button class="swap" onclick="swapLang()">⇄</button>
       <div class="lbl" id="tLbl">ጀርመን (Deutsch)</div>
     </div>
     <div class="box">
@@ -102,8 +100,8 @@
     </div>
   </div>
 
-  <!-- 2. Kids Animals View -->
-  <div class="section-box" id="kidsView">
+  <!-- 2. Animals -->
+  <div class="section-box" id="view-kids">
     <div class="display-card">
       <div style="font-size:2.8rem;" id="animEmoji">🐾</div>
       <div class="big-ti" id="animTi">እንስሳ ምረጽ!</div>
@@ -113,20 +111,17 @@
     <div class="item-grid" id="animalGrid"></div>
   </div>
 
-  <!-- 3. Space, Planets & Galaxy View -->
-  <div class="section-box" id="spaceView">
+  <!-- 3. Space & Galaxy -->
+  <div class="section-box" id="view-space">
     <div class="display-card space-theme">
       <div style="font-size:2.6rem; text-align:center;" id="spaceEmoji">🌌</div>
       <div class="big-ti" id="spaceTi">ጠፈር፣ ፕላኔታትን ጋላክሲን</div>
       <div class="sub-de" id="spaceDe">Planeten, Sterne & Galaxie</div>
-
       <div class="lang-toggle" id="spaceLangBar" style="display:none;">
         <button class="sp-btn active" id="btnSpaceTi" onclick="setSpaceLang('ti')">ትግርኛ (ድሕረ ባይታ)</button>
         <button class="sp-btn" id="btnSpaceDe" onclick="setSpaceLang('de')">Deutsch (Hintergrund)</button>
       </div>
-
-      <div class="space-info-box" id="spaceDesc">ብዛዕባ ድሕረ ባይታ ፕላኔታት፣ ከዋኽብትን ጋላክሲን ብትግርኛን ብጀርመንን ንምንባብ ካብ ታሕቲ ሓደ ምረጽ።</div>
-      
+      <div class="space-info-box" id="spaceDesc">ብዛዕባ ድሕረ ባይታ ፕላኔታት፣ ከዋኽብትን ጋላክሲን ንምንባብ ካብ ታሕቲ ሓደ ምረጽ።</div>
       <div style="text-align:center; margin-top:8px;">
         <button class="btn-s" id="spaceSpkBtn" onclick="speakTextDe(currentSpaceSpeak)" style="display:none; background:#38bdf8; color:#0f172a;">🔊 ብጀርመን ስማዕ (Anhören)</button>
       </div>
@@ -134,20 +129,17 @@
     <div class="item-grid" id="spaceGrid"></div>
   </div>
 
-  <!-- 4. Cakes & Recipes View -->
-  <div class="section-box" id="cakesView">
+  <!-- 4. Cakes -->
+  <div class="section-box" id="view-cakes">
     <div class="display-card cake-theme">
       <div style="font-size:2.6rem; text-align:center;" id="cakeEmoji">🎂</div>
       <div class="big-ti" id="cakeTi">ዓይነታት ኬክ</div>
       <div class="sub-de" id="cakeDe">Kuchen & Torten</div>
-      
       <div class="lang-toggle" id="cakeLangBar" style="display:none;">
         <button class="lt-btn active" id="btnCakeTi" onclick="setCakeLang('ti')">ትግርኛ (ኣሰራርሓ)</button>
         <button class="lt-btn" id="btnCakeDe" onclick="setCakeLang('de')">Deutsch (Rezept)</button>
       </div>
-
-      <div class="recipe-box" id="cakeRecipe">ኣሰራርሓ ኬክ ብትግርኛን ብጀርመንን ንምርኣይ ካብ ታሕቲ ሓደ ዓይነት ኬክ ምረጽ።</div>
-      
+      <div class="recipe-box" id="cakeRecipe">ኣሰራርሓ ኬክ ንምርኣይ ካብ ታሕቲ ሓደ ዓይነት ኬክ ምረጽ።</div>
       <div style="text-align:center; margin-top:8px;">
         <button class="btn-s" id="cakeSpkBtn" onclick="speakTextDe(currentCakeSpeak)" style="display:none; background:#fbcfe8; color:#831843;">🔊 ብጀርመን ስማዕ (Anhören)</button>
       </div>
@@ -160,16 +152,17 @@
 const API_KEY = atob("QVEuQWI4Uk42TEEwSllRMlJxU2MyQVlFUEw4S21sS0tlV19oLXlLWkdtMlNncUtaN0NUVWc=");
 let isTiToDe = true;
 let currentAnimDe = "";
+let currentSpace = null, spaceLang = "ti", currentSpaceSpeak = "";
+let currentCake = null, cakeLang = "ti", currentCakeSpeak = "";
 
-let currentSpace = null;
-let spaceLang = "ti";
-let currentSpaceSpeak = "";
+function openTab(name) {
+  const list = ["trans", "kids", "space", "cakes"];
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    document.getElementById("tab-" + t).className = (t === name) ? "tab active" : "tab";
+    document.getElementById("view-" + t).style.display = (t === name) ? (t === "trans" ? "block" : "flex") : "none";
+  }
+}
 
-let currentCake = null;
-let cakeLang = "ti";
-let currentCakeSpeak = "";
-
-function switchTab(tab) {
-  ["trans", "kids", "space", "cakes"].forEach(t => {
-    const cap = t.charAt(0).toUpperCase() + t.slice(1);
-    document.getElementById("tab" + cap).classList.toggle("active", t === tab);
+function swapLang() {
+  isTiToDe = !isTiToDe;
