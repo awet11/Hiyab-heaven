@@ -18,15 +18,15 @@
   .box, .sec { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
   .sec { display: none; }
   .card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; background: #f8fafc; }
-  textarea { width: 100%; height: 90px; border: none; background: transparent; resize: none; font-size: 1.05rem; outline: none; }
-  .out { min-height: 90px; font-size: 1.05rem; white-space: pre-wrap; }
+  textarea { width: 100%; height: 85px; border: none; background: transparent; resize: none; font-size: 1.05rem; outline: none; }
+  .out { min-height: 85px; font-size: 1.05rem; white-space: pre-wrap; }
   .act { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; border-top: 1px solid #e2e8f0; padding-top: 6px; }
   .btn-s { background: #e2e8f0; border: none; padding: 6px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.8rem; }
   .mic { background: #dbeafe; color: #1e40af; }
   .rec { background: #ef4444; color: #fff; }
   .main-btn { background: #1e40af; color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
   .main-btn:disabled { background: #94a3b8; }
-  .st { text-align: center; font-size: 0.82rem; color: #475569; min-height: 18px; }
+  .st { text-align: center; font-size: 0.85rem; color: #1e40af; min-height: 20px; font-weight: bold; }
   .disp { border: 2px solid #facc15; background: #fefce8; border-radius: 12px; padding: 12px; text-align: center; }
   .sp-disp { border-color: #38bdf8; background: #0f172a; color: #fff; text-align: left; }
   .ck-disp { border-color: #f472b6; background: #fdf2f8; text-align: left; }
@@ -166,8 +166,10 @@ async function tr() {
   const txt = document.getElementById("inT").value.trim();
   const out = document.getElementById("outT"), st = document.getElementById("stT"), btn = document.getElementById("trB");
   if (!txt) { st.innerText = "ጽሑፍ ኣእቱ!"; return; }
-  btn.disabled = true; st.innerText = "ይትርጉም ኣሎ..."; out.innerText = "...";
-  const p = ti2de ? `Translate Tigrinya to German. Only output the translation:\n${txt}` : `Translate German to Tigrinya. Only output the translation:\n${txt}`;
-  const url = atob("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20=") + `/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${K}`;
+  btn.disabled = true; st.innerText = "⏳ ይትርጉም ኣሎ... / Übersetzt..."; out.innerText = "...";
+  const p = ti2de ? "Translate Tigrinya to German (only translation):\n" + txt : "Translate German to Tigrinya (only translation):\n" + txt;
+  const url = atob("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20=") + "/v1beta/models/gemini-2.5-flash-lite:generateContent?key=" + K;
   try {
-    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ parts: [{ text: p }] }] }) });
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
