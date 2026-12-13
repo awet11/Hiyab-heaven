@@ -55,7 +55,6 @@
     <div class="tab" id="t2" onclick="go(2)">🪐<br>ጠፈር</div>
     <div class="tab" id="t3" onclick="go(3)">🎂<br>ኬካት</div>
   </div>
-
   <div id="v0" class="box">
     <div class="bar">
       <div class="lbl" id="sL">ትግርኛ (Tigrinya)</div>
@@ -83,7 +82,6 @@
       </div>
     </div>
   </div>
-
   <div id="v1" class="sec">
     <div class="disp">
       <div style="font-size:2.5rem;" id="aEm">🐾</div>
@@ -93,7 +91,6 @@
     </div>
     <div class="grid" id="g1"></div>
   </div>
-
   <div id="v2" class="sec">
     <div class="disp sp-disp">
       <div style="font-size:2.4rem;text-align:center;" id="sEm">🌌</div>
@@ -108,7 +105,6 @@
     </div>
     <div class="grid" id="g2"></div>
   </div>
-
   <div id="v3" class="sec">
     <div class="disp ck-disp">
       <div style="font-size:2.4rem;text-align:center;" id="cEm">🎂</div>
@@ -124,7 +120,6 @@
     <div class="grid" id="g3"></div>
   </div>
 </div>
-
 <script>
 const K = atob("QVEuQWI4Uk42TEEwSllRMlJxU2MyQVlFUEw4S21sS0tlV19oLXlLWkdtMlNncUtaN0NUVWc=");
 let ti2de = true, cA = "", cS = null, sL = "ti", cSS = "", cC = null, cL = "ti", cCS = "";
@@ -170,6 +165,63 @@ async function tr() {
   const p = ti2de ? "Translate Tigrinya to German (only translation):\n" + txt : "Translate German to Tigrinya (only translation):\n" + txt;
   const url = atob("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20=") + "/v1beta/models/gemini-2.5-flash-lite:generateContent?key=" + K;
   try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ parts: [{ text: p }] }] }) });
+    const d = await res.json();
+    if (d.error) throw new Error(d.error.message);
+    out.innerText = d.candidates[0].content.parts[0].text.trim();
+    st.innerText = "ተተርጒሙ ✔";
+  } catch (e) { out.innerText = "ጌጋ: " + e.message; st.innerText = "ኣይተሳኸዐን"; }
+  finally { btn.disabled = false; }
+}
+
+function clr() { document.getElementById("inT").value = ""; document.getElementById("outT").innerText = "ትርጉም ኣብዚ ክመጽእ እዩ..."; document.getElementById("stT").innerText = ""; }
+function cpy() { const t = document.getElementById("outT").innerText; if (t && !t.startsWith("ትርጉም")) { navigator.clipboard.writeText(t); document.getElementById("stT").innerText = "ተቐዲሑ ✔"; } }
+function spk(w) { const t = w === 'in' ? document.getElementById("inT").value : document.getElementById("outT").innerText; if (t && !t.startsWith("ትርጉም")) say(t); }
+function say(t) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; u.rate = 0.9; window.speechSynthesis.speak(u); }
+
+const d1 = [
+  {e:"🐶",t:"ከልቢ",d:"Der Hund"},{e:"🐱",t:"ድሙ",d:"Die Katze"},{e:"🦁",t:"ኣንበሳ",d:"Der Löwe"},
+  {e:"🐮",t:"ላም",d:"Die Kuh"},{e:"🐑",t:"በጊዕ",d:"Das Schaf"},{e:"🐴",t:"ፈረስ",d:"Das Pferd"},
+  {e:"🐓",t:"ደርሆ",d:"Der Hahn"},{e:"🐘",t:"ሓርማዝ",d:"Der Elefant"},{e:"🐦",t:"ዑፍ",d:"Der Vogel"},
+  {e:"🐸",t:"እንቁርዖብ",d:"Der Frosch"},{e:"🐝",t:"ንህቢ",d:"Die Biene"},{e:"🐍",t:"ተመን",d:"Die Schlange"}
+];
+d1.forEach(x => {
+  const b = document.createElement("div"); b.className = "g-btn";
+  b.innerHTML = `<span class="em">${x.e}</span><span class="gn">${x.t}</span><br><span class="gs">${x.d}</span>`;
+  b.onclick = () => { document.getElementById("aEm").innerText = x.e; document.getElementById("aTi").innerText = x.t; document.getElementById("aDe").innerText = x.d; document.getElementById("aSp").style.display = "inline-block"; cA = x.d; };
+  document.getElementById("g1").appendChild(b);
+});
+
+const d2 = [
+  {e:"🌌",t:"ጋላክሲ",d:"Die Galaxie",ti:"🪐 ድሕረ ባይታ: ቢልዮናት ከዋኽብትን ፕላኔታትን ዝሓዘ ዓቢ ናይ ጠፈር ዓለም እዩ። ንሕና እንርከበሉ 'ፍኖተ ሐሊብ' ይበሃል።",de:"🪐 Hintergrund: Riesige Ansammlung von Milliarden Sternen. Unsere Galaxie heißt Milchstraße."},
+  {e:"☀️",t:"ጸሓይ",d:"Die Sonne",ti:"🪐 ድሕረ ባይታ: ኣብ ማእከል ስርዓተ-ጸሓይና እትርከብ ዓባይ ኮኾብ እያ። ሙቐትን ብርሃንን ትህበና።",de:"🪐 Hintergrund: Der Stern im Zentrum unseres Sonnensystems, der Licht und Wärme gibt."},
+  {e:"☿️",t:"ሜርኩሪ",d:"Der Merkur",ti:"🪐 ድሕረ ባይታ: ናብ ጸሓይ ዝቐረበትን እታ ዝነኣሰትን ፕላኔት እያ። ኣብ 88 መዓልቲ ንጸሓይ ትዘውር።",de:"🪐 Hintergrund: Der sonnennächste und kleinste Planet im Sonnensystem."},
+  {e:"🌕",t:"ቬኑስ",d:"Die Venus",ti:"🪐 ድሕረ ባይታ: ካብ ጸሓይ ካልኣይቲ ፕላኔት ኮይና እታ ዝሞቐት (465°C) እያ።",de:"🪐 Hintergrund: Zweiter Planet von der Sonne und mit 465°C der heißeste Planet."},
+  {e:"🌍",t:"መሬት",d:"Die Erde",ti:"🪐 ድሕረ ባይታ: ካብ ጸሓይ ሳልሰይቲ ፕላኔት ኮይና ህይወት ዘለዋ እንኮ ዓለም እያ።",de:"🪐 Hintergrund: Unser Heimatplanet (3. Planet) und der einzige bekannte Ort mit Leben."},
+  {e:"🔴",t:"ማርስ",d:"Der Mars",ti:"🪐 ድሕረ ባይታ: ቀይሕ ሓመድ ስለዘለዋ 'ቀይሕ ፕላኔት' ትበሃል።",de:"🪐 Hintergrund: Der vierte Planet, wegen seines roten Staubs 'Roter Planet' genannt."},
+  {e:"🟠",t:"ጁፒተር",d:"Der Jupiter",ti:"🪐 ድሕረ ባይታ: ኣብ ስርዓተ-ጸሓይ እታ ዝዓበየት ፕላኔት እያ።",de:"🪐 Hintergrund: Der größte Planet in unserem Sonnensystem mit über 90 Monden."},
+  {e:"🪐",t:"ሳተርን",d:"Der Saturn",ti:"🪐 ድሕረ ባይታ: ብዙርያኣ ብበረድን ኣኻውሕን ዝተሰርሑ ቀለበታት (Rings) ዘለዉዋ ፕላኔት እያ።",de:"🪐 Hintergrund: Berühmt für sein großes Ringsystem aus Eis und Gestein."},
+  {e:"🔵",t:"ዩራኑስ",d:"Der Uranus",ti:"🪐 ድሕረ ባይታ: ሚቴን ዝበሃል ጋዝ ስለዘለዋ ሰማያዊ ሕብሪ ዘለዋ ዝሕልቲ ፕላኔት እያ።",de:"🪐 Hintergrund: Ein kalter Eisriese mit blaugrüner Farbe durch Methangas."},
+  {e:"🌀",t:"ኔፕቱን",d:"Der Neptun",ti:"🪐 ድሕረ ባይታ: ካብ ጸሓይ ዝረሓቐት ሻምነይቲ ፕላኔት ኮይና ብርቱዕ ንፋስ ኣለዋ።",de:"🪐 Hintergrund: Der äußerste Planet unseres Sonnensystems mit starken Stürmen."},
+  {e:"🌙",t:"ወርሒ",d:"Der Mond",ti:"🪐 ድሕረ ባይታ: ናይ መሬት ተፈጥሮኣዊ ተኸታሊት ኮይና ብርሃን ጸሓይ ኣንጸባሪቓ ተብርህ።",de:"🪐 Hintergrund: Der natürliche Satellit der Erde, der das Sonnenlicht reflektiert."},
+  {e:"⭐",t:"ከዋኽብቲ",d:"Die Sterne",ti:"🪐 ድሕረ ባይታ: ብጣዕሚ ዝረሰኑ ናይ ጋዝ ኩዕሶታት እዮም።",de:"🪐 Hintergrund: Glühende Gaskugeln im Weltall, die nachts leuchten."}
+];
+d2.forEach(x => {
+  const b = document.createElement("div"); b.className = "g-btn";
+  b.innerHTML = `<span class="em">${x.e}</span><span class="gn">${x.t}</span><br><span class="gs">${x.d}</span>`;
+  b.onclick = () => { cS = x; document.getElementById("sEm").innerText = x.e; document.getElementById("sTi").innerText = x.t; document.getElementById("sDe").innerText = x.d; document.getElementById("sLb").style.display = "flex"; document.getElementById("sSp").style.display = "inline-block"; setSL(sL); };
+  document.getElementById("g2").appendChild(b);
+});
+function setSL(l) { sL = l; document.getElementById("sBt").className = l === "ti" ? "l-btn on" : "l-btn"; document.getElementById("sBd").className = l === "de" ? "l-btn on" : "l-btn"; if (cS) { document.getElementById("sIn").innerText = l === "ti" ? cS.ti : cS.de; cSS = l === "ti" ? cS.d : cS.de.replace("🪐 Hintergrund:", ""); } }
+
+const d3 = [
+  {e:"🍫",t:"ቸኮሌት ኬክ",d:"Schokoladenkuchen",ti:"📌 ዘድልዩ: 200ግ ሓርጭ፣ 150ግ ሽኮር፣ 3 እንቋቑሖ፣ 100ግ ጠስሚ፣ 50ግ ካካዎ፣ 100ሚ.ሊ ጸባ፣ ቤኪንግ ፓውደር።\n👩‍🍳 ኣሰራርሓ: ኩሉ ብሓንሳብ ሕወሶ እሞ ኣብ ፎርኖ 180°C ን 35 ደቒቕ ኣብስሎ።",de:"📌 Zutaten: 200g Mehl, 150g Zucker, 3 Eier, 100g Butter, 50g Kakao, 100ml Milch, Backpulver.\n👩‍🍳 Zubereitung: Alles verrühren und bei 180°C ca. 35 Min. backen."},
+  {e:"🎂",t:"ናይ ልደት ኬክ",d:"Geburtstagstorte",ti:"📌 ዘድልዩ: 4 እንቋቑሖ፣ 150ግ ሽኮር፣ 150ግ ሓርጭ፣ 200ሚ.ሊ ክሬም፣ ፍረታት።\n👩‍🍳 ኣሰራርሓ: እንቋቑሖን ሽኮርን ሓርጭን ን 25 ደቒቕ ኣብስሎ እሞ ብክሬምን ፍረታትን ሰልሞ።",de:"📌 Zutaten: 4 Eier, 150g Zucker, 150g Mehl, 200ml Sahne, Früchte.\n👩‍🍳 Zubereitung: Teig 25 Min. bei 180°C backen, abkühlen lassen und mit Sahne sowie Früchten füllen."},
+  {e:"🧀",t:"ቺዝኬክ",d:"Käsekuchen",ti:"📌 ዘድልዩ: 500ግ ልስሉስ ጅብና (Quark)፣ 150ግ ሽኮር፣ 3 እንቋቑሖ፣ 100ግ ብስኩት፣ 70ግ ጠስሚ።\n👩‍🍳 ኣሰራርሓ: ብስኩትን ጠስምን ኣብ ታሕቲ ጸፍጽፎ እሞ ጅብናን እንቋቑሖን ኣብ ልዕሊኡ ኣፍሲስካ ን 45 ደቒቕ ኣብስሎ።",de:"📌 Zutaten: 500g Quark, 150g Zucker, 3 Eier, 100g Kekse, 70g Butter.\n👩‍🍳 Zubereitung: Keksboden formen, Quarkmasse darauf geben und bei 170°C 45 Min. backen."},
+  {e:"🍎",t:"ናይ ቱፋሕ ኬክ",d:"Apfelkuchen",ti:"📌 ዘድልዩ: 3 ቱፋሕ፣ 200ግ ሓርጭ፣ 120ግ ሽኮር፣ 100ግ ጠስሚ፣ 2 እንቋቑሖ፣ ቀረፋ።\n👩‍🍳 ኣሰራርሓ: ብሑቕ ሰሪሕካ ዝተቖርጸ ቱፋሕን ቀረፋን ኣብ ልዕሊኡ ኣቐምጥ እሞ ን 40 ደቒቕ ኣብስሎ።",de:"📌 Zutaten: 3 Äpfel, 200g Mehl, 120g Zucker, 100g Butter, 2 Eier, Zimt.\n👩‍🍳 Zubereitung: Teig kneten, Äpfel und Zimt darauf verteilen und bei 180°C 40 Min. backen."},
+  {e:"🧁",t:"ካፕኬክ",d:"Muffin",ti:"📌 ዘድልዩ: 150ግ ሓርጭ፣ 100ግ ሽኮር፣ 2 እንቋቑሖ፣ 80ሚ.ሊ ዘይቲ፣ 80ሚ.ሊ ጸባ፣ ቤኪንግ ፓውደር።\n👩‍🍳 ኣሰራርሓ: ኩሉ ሓዊስካ ኣብ ንኣሽቱ ኩባያታት ኣፍስሶ እሞ ን 20 ደቒቕ ኣብስሎ።",de:"📌 Zutaten: 150g Mehl, 100g Zucker, 2 Eier, 80ml Öl, 80ml Milch, Backpulver.\n👩‍🍳 Zubereitung: Alles verrühren, in Förmchen füllen und bei 180°C 20 Min. backen."},
+  {e:"🥞",t:"ፓንኬክ",d:"Pfannkuchen",ti:"📌 ዘድልዩ: 150ግ ሓርጭ፣ 200ሚ.ሊ ጸባ፣ 2 እንቋቑሖ፣ 1 ማንካ ሽኮር።\n👩‍🍳 ኣሰራርሓ: ኩሉ ብሓንሳብ ሕወሶ እሞ ኣብ መጥበሺ ብኽልቲኡ ወገን ን 2 ደቒቕ ኣብስሎ።",de:"📌 Zutaten: 150g Mehl, 200ml Milch, 2 Eier, 1 EL Zucker.\n👩‍🍳 Zubereitung: Glatten Teig rühren und in der Pfanne von beiden Seiten goldbraun backen."}
+];
+d3.forEach(x => {
+  const b = document.createElement("div"); b.className = "g-btn";
+  b.innerHTML = `<span class="em">${x.e}</span><span class="gn">${x.t}</span><br><span class="gs">${x.d}</span>`;
