@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ti">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ትግርኛ ⇄ ጀርመን (Deutsch)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+  body { background: #f1f5f9; display: flex; justify-content: center; padding: 12px; }
+  .app { width: 100%; max-width: 500px; background: #fff; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; }
+  header { background: #1e40af; color: #fff; padding: 16px; text-align: center; font-size: 1.15rem; font-weight: bold; }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #e2e8f0; font-weight: bold; }
+  .lbl { width: 42%; text-align: center; color: #1e40af; font-size: 0.95rem; }
+  .swap { background: #fff; border: 1px solid #cbd5e1; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; font-size: 1.15rem; }
+  .box { padding: 15px; display: flex; flex-direction: column; gap: 12px; }
+  .card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; background: #f8fafc; }
+  textarea { width: 100%; height: 110px; border: none; background: transparent; resize: none; font-size: 1.05rem; line-height: 1.5; outline: none; }
+  .out { min-height: 110px; font-size: 1.05rem; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+  .act { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; border-top: 1px solid #e2e8f0; padding-top: 8px; gap: 6px; flex-wrap: wrap; }
+  .btn-s { background: #e2e8f0; border: none; padding: 7px 11px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.82rem; }
+  .mic { background: #dbeafe; color: #1e40af; }
+  .rec { background: #ef4444; color: #fff; }
+  .main-btn { background: #1e40af; color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 1.05rem; font-weight: bold; cursor: pointer; }
+  .main-btn:disabled { background: #94a3b8; }
+  .st { text-align: center; font-size: 0.85rem; color: #475569; min-height: 20px; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>ትግርኛ ⇄ ጀርመን (Deutsch)</header>
+  <div class="bar">
+    <div class="lbl" id="sLbl">ትግርኛ (Tigrinya)</div>
+    <button class="swap" onclick="swapLang()" title="ቋንቋ ቀይር / Sprache wechseln">⇄</button>
+    <div class="lbl" id="tLbl">ጀርመን (Deutsch)</div>
+  </div>
+  <div class="box">
+    <div class="card">
+      <textarea id="inTxt" placeholder="ኣብዚ ብትግርኛ ጽሓፍ..."></textarea>
+      <div class="act">
+        <button class="btn-s mic" id="micBtn" onclick="startMic()" style="display:none;">🎤 ተዛረብ / Sprechen</button>
+        <span id="micNote" style="font-size:0.78rem; color:#64748b;">✍️ ጽሑፍ ኣእቱ (Text eingeben)</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-s" id="inSpk" onclick="speak('in')" style="display:none;">🔊 ስማዕ / Anhören</button>
+          <button class="btn-s" onclick="clearAll()">✖ ኣጽሪ / Löschen</button>
+        </div>
+      </div>
+    </div>
+    <button class="main-btn" id="trBtn" onclick="doTranslate()">ተርጉም / Übersetzen</button>
+    <div class="st" id="stTxt"></div>
+    <div class="card" style="background:#eff6ff; border-color:#bfdbfe;">
+      <div class="out" id="outTxt">ትርጉም ኣብዚ ክመጽእ እዩ / Übersetzung erscheint hier...</div>
+      <div class="act">
+        <button class="btn-s" id="outSpk" onclick="speak('out')">🔊 ስማዕ / Anhören</button>
+        <button class="btn-s" onclick="copyOut()">📋 ቅዳሕ / Kopieren</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_KEY = "AQ.Ab8RN6LyIh1Dq9lYjSiJskecXjza053fivUnaysZv74zbL60Kg";
+let isTiToDe = true;
+
+function swapLang() {
+  isTiToDe = !isTiToDe;
+  document.getElementById("sLbl").innerText = isTiToDe ? "ትግርኛ (Tigrinya)" : "ጀርመን (Deutsch)";
+  document.getElementById("tLbl").innerText = isTiToDe ? "ጀርመን (Deutsch)" : "ትግርኛ (Tigrinya)";
+  document.getElementById("inTxt").placeholder = isTiToDe ? "ኣብዚ ብትግርኛ ጽሓፍ..." : "Hier auf Deutsch schreiben oder sprechen...";
+  
+  document.getElementById("micBtn").style.display = isTiToDe ? "none" : "inline-block";
+  document.getElementById("micNote").style.display = isTiToDe ? "inline-block" : "none";
+  document.getElementById("inSpk").style.display = isTiToDe ? "none" : "inline-block";
+  document.getElementById("outSpk").style.display = isTiToDe ? "inline-block" : "none";
+
+  const out = document.getElementById("outTxt").innerText;
+  if (out && !out.startsWith("ትርጉም ኣብዚ") && out !== "...") {
+    document.getElementById("inTxt").value = out;
+    document.getElementById("outTxt").innerText = "ትርጉም ኣብዚ ክመጽእ እዩ / Übersetzung erscheint hier...";
+  }
+}
+
+function startMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const st = document.getElementById("stTxt");
+  const btn = document.getElementById("micBtn");
+  if (!SR) { st.innerText = "ድምጺ ኣይድግፍን እዩ / Spracheingabe nicht unterstützt."; return; }
+  const rec = new SR();
+  rec.lang = "de-DE";
+  rec.onstart = () => { btn.classList.add("rec"); btn.innerText = "🛑 ይሰምዕ... / Hört zu..."; st.innerText = "ሕጂ ብጀርመን ተዛረብ / Jetzt sprechen..."; };
+  rec.onresult = (e) => { document.getElementById("inTxt").value = e.results[0][0].transcript; doTranslate(); };
+  rec.onerror = () => { st.innerText = "ድምጺ ኣይተሰምዐን / Nicht verstanden. Bitte erneut versuchen."; };
+  rec.onend = () => { btn.classList.remove("rec"); btn.innerText = "🎤 ተዛረብ / Sprechen"; };
+  rec.start();
+}
+
+async function doTranslate() {
+  const text = document.getElementById("inTxt").value.trim();
+  const out = document.getElementById("outTxt");
+  const st = document.getElementById("stTxt");
+  const btn = document.getElementById("trBtn");
+  if (!text) { st.innerText = "ጽሑፍ ኣእቱ / Bitte Text eingeben!"; return; }
+
+  btn.disabled = true;
+  st.innerText = "ይትርጉም ኣሎ... / Übersetzt...";
+  out.innerText = "...";
+
+  const src = isTiToDe ? "Tigrinya" : "German";
+  const tgt = isTiToDe ? "German" : "Tigrinya";
+  const prompt = `You are a professional native translator for Tigrinya and German. Translate the following text accurately from ${src} to ${tgt}. 
+Strictly follow these rules:
+- Use 100% accurate Tigrinya Ge'ez orthography and natural phrasing.
+- Use 100% accurate German spelling, grammar, articles, and noun capitalization.
+- Fix any minor typos in the input automatically based on context.
+- Output ONLY the translated text without any explanations, notes, or quotation marks.
+
+Text:
+${text}`;
+
+  const base = atob("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20=");
+  const endpoint = `${base}/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${API_KEY}`;
+
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+    out.innerText = data.candidates[0].content.parts[0].text.trim();
+    st.innerText = "ተተርጒሙ ኣሎ ✔ / Übersetzt ✔";
+  } catch (err) {
+    out.innerText = "ጌጋ / Fehler: " + err.message;
+    st.innerText = "ትርጉም ኣይተሳኸዐን / Fehlgeschlagen!";
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function clearAll() {
+  document.getElementById("inTxt").value = "";
+  document.getElementById("outTxt").innerText = "ትርጉም ኣብዚ ክመጽእ እዩ / Übersetzung erscheint hier...";
+  document.getElementById("stTxt").innerText = "";
+}
+
+function copyOut() {
+  const t = document.getElementById("outTxt").innerText;
+  if (!t || t.startsWith("ትርጉም ኣብዚ") || t === "...") return;
+  navigator.clipboard.writeText(t);
+  document.getElementById("stTxt").innerText = "ተቐዲሑ ኣሎ ✔ / Kopiert ✔";
+}
+
+function speak(type) {
+  const txt = type === 'in' ? document.getElementById("inTxt").value.trim() : document.getElementById("outTxt").innerText.trim();
+  if (!txt || txt.startsWith("ትርጉም ኣብዚ") || txt === "...") return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = "de-DE";
+  u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+}
+</script>
+</body>
+</html>
