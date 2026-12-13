@@ -1,15 +1,17 @@
 {
-  "name": "ትግርኛ ⇄ ጀርመን ተርጓሚ",
+  "name": "ትግርኛ ⇄ ጀርመን",
   "short_name": "ትግርኛ ⇄ ጀርመን",
-  "start_url": "index.html",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#1e40af",
   "theme_color": "#1e40af",
   "icons": [
     {
-      "src": "https://flaticon.com",
+      "src": "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%231e40af'/><text x='50%' y='55%' font-size='260' text-anchor='middle' dominant-baseline='middle' fill='white'>⇄</text></svg>",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
