@@ -2,15 +2,20 @@
   "name": "ትግርኛ ⇄ ጀርመን",
   "short_name": "ትግርኛ ⇄ ጀርመን",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#1e40af",
   "theme_color": "#1e40af",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='512' height='512' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%231e40af'/%3E%3Ctext x='50%25' y='54%25' font-family='sans-serif' font-size='240' fill='white' text-anchor='middle' dominant-baseline='middle'%3E⇄%3C/text%3E%3C/svg%3E",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }
