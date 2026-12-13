@@ -5,171 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ትግርኛ ⇄ ጀርመን</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-  body { background: #f1f5f9; display: flex; justify-content: center; padding: 8px; }
-  .app { width: 100%; max-width: 500px; background: #fff; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden; }
-  header { background: #1e40af; color: #fff; padding: 12px; text-align: center; font-size: 1.1rem; font-weight: bold; }
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: #1e3a8a; }
-  .tab { padding: 10px 2px; text-align: center; color: #cbd5e1; font-weight: bold; cursor: pointer; border-bottom: 3px solid transparent; font-size: 0.78rem; }
-  .tab.active { color: #fff; border-bottom: 3px solid #facc15; background: #1d4ed8; }
-  .bar { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #e2e8f0; font-weight: bold; }
-  .lbl { width: 42%; text-align: center; color: #1e40af; font-size: 0.9rem; }
-  .swap { background: #fff; border: 1px solid #cbd5e1; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; font-size: 1.1rem; }
-  .box, .sec { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-  .sec { display: none; }
-  .card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; background: #f8fafc; }
-  textarea { width: 100%; height: 85px; border: none; background: transparent; resize: none; font-size: 1.05rem; outline: none; }
-  .out { min-height: 85px; font-size: 1.05rem; white-space: pre-wrap; }
-  .act { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; border-top: 1px solid #e2e8f0; padding-top: 6px; }
-  .btn-s { background: #e2e8f0; border: none; padding: 6px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.8rem; }
-  .mic { background: #dbeafe; color: #1e40af; }
-  .rec { background: #ef4444; color: #fff; }
-  .main-btn { background: #1e40af; color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
-  .main-btn:disabled { background: #94a3b8; }
-  .st { text-align: center; font-size: 0.85rem; color: #1e40af; min-height: 20px; font-weight: bold; }
-  .disp { border: 2px solid #facc15; background: #fefce8; border-radius: 12px; padding: 12px; text-align: center; }
-  .sp-disp { border-color: #38bdf8; background: #0f172a; color: #fff; text-align: left; }
-  .ck-disp { border-color: #f472b6; background: #fdf2f8; text-align: left; }
-  .b-ti { font-size: 1.35rem; font-weight: bold; color: #1e3a8a; text-align: center; }
-  .sp-disp .b-ti { color: #38bdf8; }
-  .ck-disp .b-ti { color: #be185d; }
-  .s-de { font-size: 0.95rem; color: #64748b; font-weight: bold; text-align: center; margin-bottom: 6px; }
-  .info-p { background: rgba(255,255,255,0.95); color: #1e293b; padding: 8px; border-radius: 8px; font-size: 0.85rem; line-height: 1.45; white-space: pre-line; margin-top: 6px; }
-  .sp-disp .info-p { background: #1e293b; color: #f1f5f9; }
-  .l-bar { display: flex; justify-content: center; gap: 8px; margin: 4px 0; }
-  .l-btn { padding: 4px 10px; border-radius: 15px; border: 1px solid #94a3b8; background: #fff; font-size: 0.78rem; font-weight: bold; cursor: pointer; }
-  .l-btn.on { background: #1e40af; color: #fff; border-color: #1e40af; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .g-btn { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 4px; text-align: center; cursor: pointer; }
-  .em { font-size: 2rem; display: block; }
-  .gn { font-size: 0.8rem; font-weight: bold; color: #0f172a; }
-  .gs { font-size: 0.68rem; color: #64748b; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#f1f5f9;display:flex;justify-content:center;padding:8px}
+.app{width:100%;max-width:500px;background:#fff;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.1);overflow:hidden}
+header{background:#1e40af;color:#fff;padding:12px;text-align:center;font-size:1.1rem;font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#1e3a8a}
+.tab{padding:10px 2px;text-align:center;color:#cbd5e1;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;font-size:.78rem}
+.tab.active{color:#fff;border-bottom:3px solid #facc15;background:#1d4ed8}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:10px;background:#e2e8f0;font-weight:700}
+.lbl{width:42%;text-align:center;color:#1e40af;font-size:.9rem}
+.swap{background:#fff;border:1px solid #cbd5e1;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:1.1rem}
+.box,.sec{padding:12px;display:flex;flex-direction:column;gap:10px}
+.sec{display:none}
+.card{border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#f8fafc}
+textarea{width:100%;height:80px;border:none;background:transparent;resize:none;font-size:1.05rem;outline:0}
+.out{min-height:80px;font-size:1.05rem;white-space:pre-wrap}
+.act{display:flex;justify-content:space-between;align-items:center;margin-top:6px;border-top:1px solid #e2e8f0;padding-top:6px}
+.btn-s{background:#e2e8f0;border:none;padding:6px 10px;border-radius:6px;font-weight:700;cursor:pointer;font-size:.8rem}
+.mic{background:#dbeafe;color:#1e40af}
+.rec{background:#ef4444;color:#fff}
+.main-btn{background:#1e40af;color:#fff;border:none;padding:12px;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer}
+.main-btn:disabled{background:#94a3b8}
+.st{text-align:center;font-size:.85rem;color:#1e40af;min-height:20px;font-weight:700}
+.disp{border:2px solid #facc15;background:#fefce8;border-radius:12px;padding:12px;text-align:center}
+.sp-disp{border-color:#38bdf8;background:#0f172a;color:#fff;text-align:left}
+.ck-disp{border-color:#f472b6;background:#fdf2f8;text-align:left}
+.b-ti{font-size:1.3rem;font-weight:700;color:#1e3a8a;text-align:center}
+.sp-disp .b-ti{color:#38bdf8}
+.ck-disp .b-ti{color:#be185d}
+.s-de{font-size:.92rem;color:#64748b;font-weight:700;text-align:center;margin-bottom:6px}
+.info-p{background:rgba(255,255,255,.95);color:#1e293b;padding:8px;border-radius:8px;font-size:.85rem;line-height:1.45;white-space:pre-line;margin-top:6px}
+.sp-disp .info-p{background:#1e293b;color:#f1f5f9}
+.l-bar{display:flex;justify-content:center;gap:8px;margin:4px 0}
+.l-btn{padding:4px 10px;border-radius:15px;border:1px solid #94a3b8;background:#fff;font-size:.78rem;font-weight:700;cursor:pointer}
+.l-btn.on{background:#1e40af;color:#fff;border-color:#1e40af}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g-btn{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer}
+.em{font-size:1.9rem;display:block}
+.gn{font-size:.78rem;font-weight:700;color:#0f172a}
+.gs{font-size:.66rem;color:#64748b}
 </style>
 </head>
 <body>
 <div class="app">
-  <header>ትግርኛ ⇄ ጀርመን (Deutsch)</header>
-  <div class="tabs">
-    <div class="tab active" id="t0" onclick="go(0)">🔄<br>ተርጓሚ</div>
-    <div class="tab" id="t1" onclick="go(1)">🦁<br>እንስሳታት</div>
-    <div class="tab" id="t2" onclick="go(2)">🪐<br>ጠፈር</div>
-    <div class="tab" id="t3" onclick="go(3)">🎂<br>ኬካት</div>
-  </div>
-
-  <div id="v0" class="box">
-    <div class="bar">
-      <div class="lbl" id="sL">ትግርኛ (Tigrinya)</div>
-      <button class="swap" onclick="swp()">⇄</button>
-      <div class="lbl" id="tL">ጀርመን (Deutsch)</div>
-    </div>
-    <div class="card">
-      <textarea id="inT" placeholder="ኣብዚ ብትግርኛ ጽሓፍ..."></textarea>
-      <div class="act">
-        <button class="btn-s mic" id="mBtn" onclick="mic()" style="display:none;">🎤 ተዛረብ</button>
-        <span id="mNt" style="font-size:0.75rem;color:#64748b;">✍️ ጽሑፍ ኣእቱ</span>
-        <div>
-          <button class="btn-s" id="iSp" onclick="spk('in')" style="display:none;">🔊 ስማዕ</button>
-          <button class="btn-s" onclick="clr()">✖ ኣጽሪ</button>
-        </div>
-      </div>
-    </div>
-    <button class="main-btn" id="trB" onclick="tr()">ተርጉም / Übersetzen</button>
-    <div class="st" id="stT"></div>
-    <div class="card" style="background:#eff6ff;border-color:#bfdbfe;">
-      <div class="out" id="outT">ትርጉም ኣብዚ ክመጽእ እዩ...</div>
-      <div class="act">
-        <button class="btn-s" id="oSp" onclick="spk('out')">🔊 ስማዕ (Deutsch)</button>
-        <button class="btn-s" onclick="cpy()">📋 ቅዳሕ</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="v1" class="sec">
-    <div class="disp">
-      <div style="font-size:2.5rem;" id="aEm">🐾</div>
-      <div class="b-ti" id="aTi">እንስሳ ምረጽ!</div>
-      <div class="s-de" id="aDe">Wähle ein Tier</div>
-      <button class="btn-s" id="aSp" onclick="say(cA)" style="display:none;background:#dbeafe;color:#1e40af;">🔊 ብጀርመን ስማዕ</button>
-    </div>
-    <div class="grid" id="g1"></div>
-  </div>
-
-  <div id="v2" class="sec">
-    <div class="disp sp-disp">
-      <div style="font-size:2.4rem;text-align:center;" id="sEm">🌌</div>
-      <div class="b-ti" id="sTi">ጠፈርን ጋላክሲን</div>
-      <div class="s-de" id="sDe">Planeten & Galaxie</div>
-      <div class="l-bar" id="sLb" style="display:none;">
-        <button class="l-btn on" id="sBt" onclick="setSL('ti')">ትግርኛ</button>
-        <button class="l-btn" id="sBd" onclick="setSL('de')">Deutsch</button>
-      </div>
-      <div class="info-p" id="sIn">ብዛዕባ ፕላኔታትን ጋላክሲን ንምንባብ ካብ ታሕቲ ምረጽ።</div>
-      <div style="text-align:center;margin-top:6px;"><button class="btn-s" id="sSp" onclick="say(cSS)" style="display:none;background:#38bdf8;color:#0f172a;">🔊 ስማዕ</button></div>
-    </div>
-    <div class="grid" id="g2"></div>
-  </div>
-
-  <div id="v3" class="sec">
-    <div class="disp ck-disp">
-      <div style="font-size:2.4rem;text-align:center;" id="cEm">🎂</div>
-      <div class="b-ti" id="cTi">ዓይነታት ኬክ</div>
-      <div class="s-de" id="cDe">Kuchen & Torten</div>
-      <div class="l-bar" id="cLb" style="display:none;">
-        <button class="l-btn on" id="cBt" onclick="setCL('ti')">ትግርኛ (ኣሰራርሓ)</button>
-        <button class="l-btn" id="cBd" onclick="setCL('de')">Deutsch (Rezept)</button>
-      </div>
-      <div class="info-p" id="cIn">ኣሰራርሓ ኬክ ንምርኣይ ካብ ታሕቲ ምረጽ።</div>
-      <div style="text-align:center;margin-top:6px;"><button class="btn-s" id="cSp" onclick="say(cCS)" style="display:none;background:#fbcfe8;color:#831843;">🔊 ስማዕ</button></div>
-    </div>
-    <div class="grid" id="g3"></div>
-  </div>
+<header>ትግርኛ ⇄ ጀርመን (Deutsch)</header>
+<div class="tabs">
+<div class="tab active" id="t0" onclick="go(0)">🔄<br>ተርጓሚ</div>
+<div class="tab" id="t1" onclick="go(1)">🦁<br>እንስሳታት</div>
+<div class="tab" id="t2" onclick="go(2)">🪐<br>ጠፈር</div>
+<div class="tab" id="t3" onclick="go(3)">🎂<br>ኬካት</div>
 </div>
-
+<div id="v0" class="box">
+<div class="bar"><div class="lbl" id="sL">ትግርኛ (Tigrinya)</div><button class="swap" onclick="swp()">⇄</button><div class="lbl" id="tL">ጀርመን (Deutsch)</div></div>
+<div class="card"><textarea id="inT" placeholder="ኣብዚ ብትግርኛ ጽሓፍ..."></textarea>
+<div class="act"><button class="btn-s mic" id="mBtn" onclick="mic()" style="display:none">🎤 ተዛረብ</button><span id="mNt" style="font-size:.75rem;color:#64748b">✍️ ጽሑፍ ኣእቱ</span><div><button class="btn-s" id="iSp" onclick="spk('in')" style="display:none">🔊 ስማዕ</button><button class="btn-s" onclick="clr()">✖ ኣጽሪ</button></div></div></div>
+<button class="main-btn" id="trB" onclick="tr()">ተርጉም / Übersetzen</button>
+<div class="st" id="stT"></div>
+<div class="card" style="background:#eff6ff;border-color:#bfdbfe"><div class="out" id="outT">ትርጉም ኣብዚ ክመጽእ እዩ...</div>
+<div class="act"><button class="btn-s" id="oSp" onclick="spk('out')">🔊 ስማዕ (Deutsch)</button><button class="btn-s" onclick="cpy()">📋 ቅዳሕ</button></div></div>
+</div>
+<div id="v1" class="sec"><div class="disp"><div style="font-size:2.4rem" id="aEm">🐾</div><div class="b-ti" id="aTi">እንስሳ ምረጽ!</div><div class="s-de" id="aDe">Wähle ein Tier</div><button class="btn-s" id="aSp" onclick="say(cA)" style="display:none;background:#dbeafe;color:#1e40af">🔊 ብጀርመን ስማዕ</button></div><div class="grid" id="g1"></div></div>
+<div id="v2" class="sec"><div class="disp sp-disp"><div style="font-size:2.3rem;text-align:center" id="sEm">🌌</div><div class="b-ti" id="sTi">ጠፈርን ጋላክሲን</div><div class="s-de" id="sDe">Planeten & Galaxie</div><div class="l-bar" id="sLb" style="display:none"><button class="l-btn on" id="sBt" onclick="setSL('ti')">ትግርኛ</button><button class="l-btn" id="sBd" onclick="setSL('de')">Deutsch</button></div><div class="info-p" id="sIn">ብዛዕባ ፕላኔታትን ጋላክሲን ንምንባብ ካብ ታሕቲ ምረጽ።</div><div style="text-align:center;margin-top:6px"><button class="btn-s" id="sSp" onclick="say(cSS)" style="display:none;background:#38bdf8;color:#0f172a">🔊 ስማዕ</button></div></div><div class="grid" id="g2"></div></div>
+<div id="v3" class="sec"><div class="disp ck-disp"><div style="font-size:2.3rem;text-align:center" id="cEm">🎂</div><div class="b-ti" id="cTi">ዓይነታት ኬክ</div><div class="s-de" id="cDe">Kuchen & Torten</div><div class="l-bar" id="cLb" style="display:none"><button class="l-btn on" id="cBt" onclick="setCL('ti')">ትግርኛ (ኣሰራርሓ)</button><button class="l-btn" id="cBd" onclick="setCL('de')">Deutsch (Rezept)</button></div><div class="info-p" id="cIn">ኣሰራርሓ ኬክ ንምርኣይ ካብ ታሕቲ ምረጽ።</div><div style="text-align:center;margin-top:6px"><button class="btn-s" id="cSp" onclick="say(cCS)" style="display:none;background:#fbcfe8;color:#831843">🔊 ስማዕ</button></div></div><div class="grid" id="g3"></div></div>
+</div>
 <script>
-const K = atob("QVEuQWI4Uk42TEEwSllRMlJxU2MyQVlFUEw4S21sS0tlV19oLXlLWkdtMlNncUtaN0NUVWc=");
-let ti2de = true, cA = "", cS = null, sL = "ti", cSS = "", cC = null, cL = "ti", cCS = "";
-
-function go(n) {
-  for (let i = 0; i < 4; i++) {
-    document.getElementById("t" + i).className = (i === n) ? "tab active" : "tab";
-    document.getElementById("v" + i).style.display = (i === n) ? "flex" : "none";
-  }
-}
-
-function swp() {
-  ti2de = !ti2de;
-  document.getElementById("sL").innerText = ti2de ? "ትግርኛ (Tigrinya)" : "ጀርመን (Deutsch)";
-  document.getElementById("tL").innerText = ti2de ? "ጀርመን (Deutsch)" : "ትግርኛ (Tigrinya)";
-  document.getElementById("inT").placeholder = ti2de ? "ኣብዚ ብትግርኛ ጽሓፍ..." : "Hier auf Deutsch schreiben...";
-  document.getElementById("mBtn").style.display = ti2de ? "none" : "inline-block";
-  document.getElementById("mNt").style.display = ti2de ? "inline-block" : "none";
-  document.getElementById("iSp").style.display = ti2de ? "none" : "inline-block";
-  document.getElementById("oSp").style.display = ti2de ? "inline-block" : "none";
-  const o = document.getElementById("outT").innerText;
-  if (o && !o.startsWith("ትርጉም") && o !== "...") {
-    document.getElementById("inT").value = o;
-    document.getElementById("outT").innerText = "ትርጉም ኣብዚ ክመጽእ እዩ...";
-  }
-}
-
-function mic() {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { document.getElementById("stT").innerText = "ድምጺ ኣይድግፍን"; return; }
-  const r = new SR(); r.lang = "de-DE";
-  r.onstart = () => { document.getElementById("mBtn").classList.add("rec"); document.getElementById("stT").innerText = "ተዛረብ..."; };
-  r.onresult = (e) => { document.getElementById("inT").value = e.results[0][0].transcript; tr(); };
-  r.onend = () => { document.getElementById("mBtn").classList.remove("rec"); };
-  r.start();
-}
-
-async function tr() {
-  const txt = document.getElementById("inT").value.trim();
-  const out = document.getElementById("outT"), st = document.getElementById("stT"), btn = document.getElementById("trB");
-  if (!txt) { st.innerText = "ጽሑፍ ኣእቱ!"; return; }
-  btn.disabled = true; st.innerText = "⏳ ይትርጉም ኣሎ... / Übersetzt..."; out.innerText = "...";
-  const p = ti2de ? "Translate Tigrinya to German (only translation):\n" + txt : "Translate German to Tigrinya (only translation):\n" + txt;
-  const url = atob("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20=") + "/v1beta/models/gemini-2.5-flash-lite:generateContent?key=" + K;
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+const K=atob("QVEuQWI4Uk42TEEwSllRMlJxU2MyQVlFUEw4S21sS0tlV19oLXlLWkdtMlNncUtaN0NUVWc=");
+let ti2de=true,cA="",cS=null,sL="ti",cSS="",cC=null,cL="ti",cCS="";
+function go(n){for(let i=0;i<4;i++){document.getElementById("t"+i).className=(i===n)?"tab active":"tab";document.getElementById("v"+i).style.display=(i===n)?"flex":"none"}}
+function swp(){ti2de=!ti2de;document.getElementById("sL").innerText=ti2de?"ትግርኛ (Tigrinya)":"ጀርመን (Deutsch)";document.getElementById("tL").innerText=ti2de?"ጀርመን (Deutsch)":"ትግርኛ (Tigrinya)";document.getElementById("inT").placeholder=ti2de?"ኣብዚ ብትግርኛ ጽሓፍ...":"Hier auf Deutsch schreiben...";document.getElementById("mBtn").style.display=ti2de?"none":"inline-block";document.getElementById("mNt").style.display=ti2de?"inline-block":"none";document.getElementById("iSp").style.display=ti2de?"none":"inline-block";document.getElementById("oSp").style.display=ti2de?"inline-block":"none";const o=document.getElementById("outT").innerText;if(o&&!o.startsWith("ትርጉም")&&o!=="..."){document.getElementById("inT").value=o;document.getElementById("outT").innerText="ትርጉም ኣብዚ ክመጽእ እዩ..."}}
+function mic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById("stT").innerText="ድምጺ ኣይድግፍን";return}const r=new SR();r.lang="de-DE";r.onstart=()=>{document.getElementById("mBtn").classList.add("rec");document.getElementById("stT").innerText="ተዛረብ..."};r.onresult=(e)=>{document.getElementById("inT").value=e.results[0][0].transcript;tr()};r.onend=()=>{document.getElementById("mBtn").classList.remove("rec")};r.start()}
+async function tr(){const txt=document.getElementById("inT").value.trim(),out=document.getElementById("outT"),st=document.getElementById("stT"),btn=document.getElementById("trB");if(!txt){st.innerText="ጽሑፍ ኣእቱ!";return}btn.disabled=true;st.innerText="⏳ ይትርጉም ኣሎ... / Übersetzt...";out.innerText="...";const p=ti2de?"Translate Tigrinya to German (only translation):\n"+txt:"Translate German to Tigrinya (only translation):\n"+txt;const url=atob("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20=")+"/v1beta/models/gemini-2.5-flash-lite:generateContent?key="+K;try{const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:p}]}]})});const d=await res.json();if(d.error)throw new Error(d.error.message);out.innerText=d.candidates[0].content.parts[0].text.trim();st.innerText="ተተርጒሙ ✔"}catch(e){out.innerText="ጌጋ: "+e.message;st.innerText="ኣይተሳኸዐን"}finally{btn.disabled=false}}
+function clr(){document.getElementById("inT").value="";document.getElementById("outT").innerText="ትርጉም ኣብዚ ክመጽእ እዩ...";document.getElementById("stT").innerText=""}
+function cpy(){const t=document.getElementById("outT").innerText;if(t&&!t.startsWith("ትርጉም")){navigator.clipboard.writeText(t);document.getElementById("stT").innerText="ተቐዲሑ ✔"}}
+function spk(w){const t=w==='in'?document.getElementById("inT").value:document.getElementById("outT").innerText;if(t&&!t.startsWith("ትርጉም"))say(t)}
+function say(t){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.9;window.speechSynthesis.speak(u)}
+const d1=[{e:"🐶",t:"ከልቢ",d:"Der Hund"},{e:"🐱",t:"ድሙ",d:"Die Katze"},{e:"🦁",t:"ኣንበሳ",d:"Der Löwe"},{e:"🐮",t:"ላም",d:"Die Kuh"},{e:"🐑",t:"በጊዕ",d:"Das Schaf"},{e:"🐴",t:"ፈረስ",d:"Das Pferd"},{e:"🐓",t:"ደርሆ",d:"Der Hahn"},{e:"🐘",t:"ሓርማዝ",d:"Der Elefant"},{e:"🐦",t:"ዑፍ",d:"Der Vogel"},{e:"🐸",t:"እንቁርዖብ",d:"Der Frosch"},{e:"🐝",t:"ንህቢ",d:"Die Biene"},{e:"🐍",t:"ተመን",d:"Die Schlange"}];
